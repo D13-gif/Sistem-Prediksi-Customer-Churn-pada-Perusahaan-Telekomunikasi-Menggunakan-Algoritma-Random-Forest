@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TA-06{% endblock %}
+{% block content %}
+<h1 class="mb-4">Dashboard Customer Churn</h1>
+{% if dataset_error %}
+<div class="alert alert-warning">Dataset belum tersedia.</div>
+{% else %}
+<div class="row g-3">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h6>Total Pelanggan</h6><h2>{{ total_customers }}</h2></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h6>Churn</h6><h2>{{ churn_counts.get('Yes', 0) }}</h2><small>{{ churn_percentage }}%</small></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h6>Tidak Churn</h6><h2>{{ churn_counts.get('No', 0) }}</h2></div></div></div>
+</div>
+<div class="row g-3 mt-2">
+  <div class="col-lg-7">
+    <div class="card"><div class="card-body">
+      <h5>Distribusi Churn</h5>
+      <img class="img-fluid" src="{{ url_for('static', filename='images/churn_distribution.png') }}" alt="Distribusi churn">
+    </div></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card h-100"><div class="card-body">
+      <h5>Ringkasan Model Final</h5>
+      {% if metadata.evaluation %}
+      <p><strong>Konfigurasi:</strong> {{ metadata.final_configuration.n_estimators }} pohon, max_depth {{ metadata.final_configuration.max_depth }}</p>
+      <p><strong>Akurasi testing:</strong> {{ (metadata.evaluation.test_accuracy * 100) | round(2) }}%</p>
+      <p><strong>Recall churn:</strong> {{ (metadata.evaluation.classification_report.Yes.recall * 100) | round(2) }}%</p>
+      {% else %}<p>Model belum dievaluasi.</p>{% endif %}
+    </div></div>
+  </div>
+</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-6"><div class="card insight-card"><div class="card-body">
+    <h5>Interpretasi Tingkat Churn</h5>
+    <p>Sebanyak <strong>{{ churn_percentage }}%</strong> pelanggan berada pada kelas churn. Angka ini menunjukkan kebutuhan pemantauan retensi yang konsisten, terutama untuk segmen berisiko.</p>
+  </div></div></div>
+  <div class="col-md-6"><div class="card insight-card"><div class="card-body">
+    <h5>Interpretasi Performa Model</h5>
+    {% if metadata.evaluation %}
+    <p>Akurasi testing mencapai <strong>{{ (metadata.evaluation.test_accuracy * 100) | round(2) }}%</strong>. Recall churn sebesar <strong>{{ (metadata.evaluation.classification_report.Yes.recall * 100) | round(2) }}%</strong>, sehingga model belum berhasil mendeteksi seluruh pelanggan yang benar-benar churn.</p>
+    {% endif %}
+  </div></div></div>
+</div>
+{% endif %}
+{% endblock %}

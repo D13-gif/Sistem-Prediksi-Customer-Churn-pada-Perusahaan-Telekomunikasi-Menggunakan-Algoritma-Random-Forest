@@ -1,0 +1,159 @@
+{
+  "dataset": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "rows": 7043,
+  "columns": 21,
+  "random_state": 42,
+  "train_size": 5634,
+  "test_size": 1409,
+  "invalid_total_charges": 11,
+  "final_configuration": {
+    "n_estimators": 200,
+    "max_depth": 10,
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "n_estimators_experiment": [
+    {
+      "n_estimators": 10,
+      "cv_mean": 0.7744025620132986,
+      "cv_std": 0.009844330231493694,
+      "train_accuracy": 0.9820731274405395,
+      "test_accuracy": 0.7721788502484032
+    },
+    {
+      "n_estimators": 50,
+      "cv_mean": 0.7800826161030479,
+      "cv_std": 0.010576815148293043,
+      "train_accuracy": 0.9978700745473909,
+      "test_accuracy": 0.7778566359119943
+    },
+    {
+      "n_estimators": 100,
+      "cv_mean": 0.7848753587464795,
+      "cv_std": 0.010251618494632598,
+      "train_accuracy": 0.9980475683351083,
+      "test_accuracy": 0.7778566359119943
+    },
+    {
+      "n_estimators": 200,
+      "cv_mean": 0.7882477726591447,
+      "cv_std": 0.011302257771310359,
+      "train_accuracy": 0.9980475683351083,
+      "test_accuracy": 0.7771469127040455
+    },
+    {
+      "n_estimators": 500,
+      "cv_mean": 0.7875380811062552,
+      "cv_std": 0.010724445173082074,
+      "train_accuracy": 0.9980475683351083,
+      "test_accuracy": 0.7778566359119943
+    }
+  ],
+  "max_depth_experiment": [
+    {
+      "max_depth": "None",
+      "cv_mean": 0.7882477726591447,
+      "cv_std": 0.011302257771310359,
+      "train_accuracy": 0.9980475683351083,
+      "test_accuracy": 0.7771469127040455
+    },
+    {
+      "max_depth": 3,
+      "cv_mean": 0.7850550274940465,
+      "cv_std": 0.005895795432576179,
+      "train_accuracy": 0.7891373801916933,
+      "test_accuracy": 0.7806955287437899
+    },
+    {
+      "max_depth": 5,
+      "cv_mean": 0.7962365701551297,
+      "cv_std": 0.008138550603774818,
+      "train_accuracy": 0.8015619453319134,
+      "test_accuracy": 0.7963094393186657
+    },
+    {
+      "max_depth": 10,
+      "cv_mean": 0.798719781371503,
+      "cv_std": 0.01464959074412907,
+      "train_accuracy": 0.8730919417820376,
+      "test_accuracy": 0.8019872249822569
+    },
+    {
+      "max_depth": 20,
+      "cv_mean": 0.7864725193498513,
+      "cv_std": 0.011945755324063017,
+      "train_accuracy": 0.9980475683351083,
+      "test_accuracy": 0.7849538679914834
+    }
+  ],
+  "evaluation": {
+    "train_accuracy": 0.8730919417820376,
+    "test_accuracy": 0.8019872249822569,
+    "classification_report": {
+      "No": {
+        "precision": 0.8393177737881508,
+        "recall": 0.9033816425120773,
+        "f1-score": 0.8701721731037692,
+        "support": 1035.0
+      },
+      "Yes": {
+        "precision": 0.6610169491525424,
+        "recall": 0.5213903743315508,
+        "f1-score": 0.5829596412556054,
+        "support": 374.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        935,
+        100
+      ],
+      [
+        179,
+        195
+      ]
+    ]
+  },
+  "top_feature_importance": [
+    {
+      "feature": "tenure",
+      "importance": 0.14164517397567974
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.12749171715282845
+    },
+    {
+      "feature": "Contract_Month-to-month",
+      "importance": 0.09052606932808373
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.08941411328493716
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "importance": 0.05193190215025745
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 0.046516651230772615
+    },
+    {
+      "feature": "TechSupport_No",
+      "importance": 0.04637074490737259
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 0.04100811827504611
+    },
+    {
+      "feature": "Contract_Two year",
+      "importance": 0.029977390994175422
+    },
+    {
+      "feature": "OnlineBackup_No",
+      "importance": 0.01974523373058441
+    }
+  ]
+}

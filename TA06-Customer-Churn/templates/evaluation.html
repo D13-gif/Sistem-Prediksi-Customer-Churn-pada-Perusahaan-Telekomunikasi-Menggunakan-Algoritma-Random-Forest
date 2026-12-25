@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi - TA-06{% endblock %}
+{% block content %}
+<h1 class="mb-4">Evaluasi Model</h1>
+{% if metadata.evaluation %}
+<div class="row g-3">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h6>Akurasi Testing</h6><h2>{{ (metadata.evaluation.test_accuracy * 100) | round(2) }}%</h2></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h6>Recall Churn</h6><h2>{{ (metadata.evaluation.classification_report.Yes.recall * 100) | round(2) }}%</h2></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h6>F1 Churn</h6><h2>{{ (metadata.evaluation.classification_report.Yes['f1-score'] * 100) | round(2) }}%</h2></div></div></div>
+</div>
+<div class="card mt-3"><div class="card-body">
+  <h5>Classification Report</h5>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Support</th></tr></thead>
+      <tbody>
+        <tr><td><strong>No</strong></td><td>{{ (metadata.evaluation.classification_report.No.precision * 100) | round(2) }}%</td><td>{{ (metadata.evaluation.classification_report.No.recall * 100) | round(2) }}%</td><td>{{ (metadata.evaluation.classification_report.No['f1-score'] * 100) | round(2) }}%</td><td>{{ metadata.evaluation.classification_report.No.support | int }}</td></tr>
+        <tr><td><strong>Yes</strong></td><td>{{ (metadata.evaluation.classification_report.Yes.precision * 100) | round(2) }}%</td><td>{{ (metadata.evaluation.classification_report.Yes.recall * 100) | round(2) }}%</td><td>{{ (metadata.evaluation.classification_report.Yes['f1-score'] * 100) | round(2) }}%</td><td>{{ metadata.evaluation.classification_report.Yes.support | int }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+<div class="row g-3 mt-2">
+  <div class="col-lg-6"><div class="card"><div class="card-body"><h5>Eksperimen n_estimators</h5><img class="img-fluid" src="{{ url_for('static', filename='images/n_estimators_experiment.png') }}" alt="Eksperimen n_estimators"></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-body"><h5>Eksperimen max_depth</h5><img class="img-fluid" src="{{ url_for('static', filename='images/max_depth_experiment.png') }}" alt="Eksperimen max_depth"></div></div></div>
+</div>
+<div class="alert alert-info mt-3">
+  <strong>Interpretasi evaluasi:</strong> Recall kelas Churn sebesar <strong>52,14%</strong> berarti masih terdapat pelanggan churn yang tidak berhasil terdeteksi. Dari 374 pelanggan churn pada data testing, model mendeteksi 195 sebagai churn. Confusion matrix juga mencatat 100 False Positive dan 179 False Negative.
+</div>
+<div class="row g-3 mt-2">
+  <div class="col-lg-6"><div class="card"><div class="card-body"><h5>Confusion Matrix</h5><img class="img-fluid" src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion matrix"></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-body"><h5>Konfigurasi Final</h5><p>n_estimators: {{ metadata.final_configuration.n_estimators }}</p><p>max_depth: {{ metadata.final_configuration.max_depth }}</p><p>Akurasi training: {{ (metadata.evaluation.train_accuracy * 100) | round(2) }}%</p><p>Akurasi testing: {{ (metadata.evaluation.test_accuracy * 100) | round(2) }}%</p></div></div></div>
+</div>
+{% else %}<div class="alert alert-warning">Belum ada hasil evaluasi. Jalankan notebook terlebih dahulu.</div>{% endif %}
+{% endblock %}

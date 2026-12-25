@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Data - TA-06{% endblock %}
+{% block content %}
+<h1 class="mb-4">Tinjauan Dataset</h1>
+{% if dataset_error %}<div class="alert alert-warning">Dataset belum tersedia.</div>{% else %}
+<div class="card mb-3"><div class="card-body">
+  <p><strong>Dimensi:</strong> {{ shape[0] }} baris dan {{ shape[1] }} kolom</p>
+  <p><strong>TotalCharges tidak valid:</strong> {{ invalid_total_charges }}</p>
+</div></div>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card h-100"><div class="card-body"><h5>Daftar Fitur Model</h5><ul>{% for feature in features %}<li>{{ feature }}</li>{% endfor %}</ul></div></div></div>
+  <div class="col-lg-7"><div class="card h-100"><div class="card-body"><h5>Statistik Numerik</h5><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Statistik</th><th>tenure</th><th>MonthlyCharges</th><th>TotalCharges</th></tr></thead><tbody>{% for row in summary %}<tr><td>{{ row.index }}</td><td>{{ row.tenure }}</td><td>{{ row.MonthlyCharges }}</td><td>{{ row.TotalCharges }}</td></tr>{% endfor %}</tbody></table></div></div></div></div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h5>Distribusi Target</h5><p>No: <strong>{{ churn_counts.get('No', 0) }}</strong> | Yes: <strong>{{ churn_counts.get('Yes', 0) }}</strong> ({{ churn_percentage }}%)</p><img class="img-fluid chart-img" src="{{ url_for('static', filename='images/churn_distribution.png') }}" alt="Distribusi target churn"></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h5>Distribusi Masa Berlangganan</h5><p>Tenure menggambarkan lama pelanggan berlangganan dalam bulan.</p><img class="img-fluid chart-img" src="{{ url_for('static', filename='images/tenure_distribution.png') }}" alt="Distribusi tenure"></div></div></div>
+</div>
+<div class="card mt-3"><div class="card-body">
+  <h5>Distribusi Monthly Charges dan Kontrak</h5>
+  <div class="row g-3">
+    <div class="col-lg-6"><img class="img-fluid chart-img" src="{{ url_for('static', filename='images/monthly_charges_distribution.png') }}" alt="Distribusi biaya bulanan"></div>
+    <div class="col-lg-6"><img class="img-fluid chart-img" src="{{ url_for('static', filename='images/contract_churn.png') }}" alt="Churn berdasarkan kontrak"></div>
+  </div>
+</div></div>
+{% endif %}
+{% endblock %}

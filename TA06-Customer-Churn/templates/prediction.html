@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Prediksi - TA-06{% endblock %}
+{% block content %}
+<h1 class="mb-4">Prediksi Pelanggan</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if result %}<div class="alert {{ 'alert-danger' if result.label == 'Churn' else 'alert-success' }}">
+  <h4>Hasil: {{ result.label }}</h4>
+  <p class="mb-2">Tidak Churn: <strong>{{ result.no_probability }}%</strong> | Churn: <strong>{{ result.yes_probability }}%</strong></p>
+  <div class="probability-bar mb-2" aria-label="Probabilitas prediksi">
+    <div class="probability-no" style="width: {{ result.no_probability }}%">{{ result.no_probability }}%</div>
+    <div class="probability-yes" style="width: {{ result.yes_probability }}%">{{ result.yes_probability }}%</div>
+  </div>
+  <small>Probabilitas merupakan estimasi model, bukan kepastian. Gunakan hasil untuk memperkuat keputusan retensi dan verifikasi operasional.</small>
+</div>{% endif %}
+<form method="post" class="card"><div class="card-body row g-3">
+  {% for field, label in [('gender','Jenis Kelamin'),('SeniorCitizen','Senior Citizen'),('Partner','Partner'),('Dependents','Dependents')] %}
+  <div class="col-md-6"><label class="form-label">{{ label }}</label>
+  {% if field == 'SeniorCitizen' %}<select class="form-select" name="{{ field }}" required><option value="0" {% if form_data.get(field, '0') == '0' %}selected{% endif %}>Tidak</option><option value="1" {% if form_data.get(field) == '1' %}selected{% endif %}>Ya</option></select>
+  {% else %}<select class="form-select" name="{{ field }}" required>{% for option in categorical_options[field] %}<option value="{{ option }}" {% if form_data.get(field) == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>{% endif %}</div>{% endfor %}
+  <div class="col-md-4"><label class="form-label">Tenure (bulan)</label><input class="form-control" type="number" name="tenure" min="0" max="100" step="1" value="{{ form_data.get('tenure', '') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Monthly Charges</label><input class="form-control" type="number" name="MonthlyCharges" min="0" max="500" step="0.01" value="{{ form_data.get('MonthlyCharges', '') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Total Charges</label><input class="form-control" type="number" name="TotalCharges" min="0" max="100000" step="0.01" value="{{ form_data.get('TotalCharges', '') }}" required></div>
+  {% for field, label in [('PhoneService','Phone Service'),('MultipleLines','Multiple Lines'),('InternetService','Internet Service'),('OnlineSecurity','Online Security'),('OnlineBackup','Online Backup'),('DeviceProtection','Device Protection'),('TechSupport','Tech Support'),('StreamingTV','Streaming TV'),('StreamingMovies','Streaming Movies'),('Contract','Contract'),('PaperlessBilling','Paperless Billing'),('PaymentMethod','Payment Method')] %}
+  <div class="col-md-6"><label class="form-label">{{ label }}</label><select class="form-select" name="{{ field }}" required>{% for option in categorical_options[field] %}<option value="{{ option }}" {% if form_data.get(field) == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>{% endfor %}
+  <div class="col-12 d-flex justify-content-end"><button class="btn btn-primary px-4" type="submit">Prediksi Pelanggan</button></div>
+</div></form>
+{% endblock %}
