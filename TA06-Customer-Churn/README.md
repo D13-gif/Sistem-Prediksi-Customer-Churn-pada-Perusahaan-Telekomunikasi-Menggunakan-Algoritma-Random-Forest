@@ -51,6 +51,24 @@ Notebook membangun pipeline, menjalankan eksperimen `n_estimators` dan `max_dept
 - `/feature-importance`: 10 fitur teratas beserta interpretasi dan rekomendasi retensi.
 - `/prediction`: formulir pelanggan, validasi backend, hasil kelas, dan probabilitas kedua kelas.
 
-## Deployment Render
+## Deployment Vercel
 
-Gunakan `app.py` sebagai entrypoint melalui perintah `python app.py`. Render dapat menggunakan environment variable `PORT`.
+Pipeline `models/random_forest_pipeline.joblib` disimpan menggunakan Scikit-Learn
+1.8.0. Versi tersebut dipatok di `requirements.txt` karena struktur internal
+Random Forest saat diserialisasi tidak kompatibel dengan Scikit-Learn 1.10.0.
+Jangan menaikkan versi Scikit-Learn tanpa melatih dan memvalidasi ulang pipeline.
+
+Saat deploy:
+
+1. Pastikan dataset, `models/random_forest_pipeline.joblib`,
+   `models/model_metadata.json`, `templates/`, dan `static/` ikut terunggah.
+2. Gunakan Python 3.12 atau versi yang didukung build Vercel dan pasang
+   dependency dari `requirements.txt`.
+3. Setelah mengubah pin versi, lakukan redeploy dengan build cache dibersihkan
+   agar instalasi Scikit-Learn 1.10.0 sebelumnya tidak digunakan kembali.
+4. Verifikasi dashboard dan `/prediction` setelah deployment. Jangan
+   menganggap deploy berhasil sebelum halaman tersebut terbuka dan prediksi
+   memuat pipeline.
+
+Untuk menjalankan lokal, gunakan `python app.py`; aplikasi membaca port dari
+environment variable `PORT` dan default ke `5000`.
